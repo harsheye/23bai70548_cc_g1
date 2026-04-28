@@ -1,0 +1,51 @@
+---------------------------Leetcode 1760---------------------------
+
+from impl Solution {
+    pub fn minimum_size(nums: Vec<i32>, max_operations: i32) -> i32 {
+        let mut left=1;
+        let mut right = *nums.iter().max().unwrap();
+        while left<right{
+            let mid = left+(right-left)/2;
+            let mut op = 0i64;
+
+            for &x in &nums {
+                op += ((x-1)/mid) as i64;
+            }
+            if op <= max_operations as i64{
+                right=mid;
+            }
+            else{
+            left=mid+1;
+            }
+        }
+        left
+    }
+}
+
+---------------------------Leetcode 1665---------------------------
+
+class Solution:
+    deimpl Solution {
+    pub fn minimum_effort(mut tasks: Vec<Vec<i32>>) -> i32 {
+        
+        tasks.sort_by(|a, b| (b[1] - b[0]).cmp(&(a[1] - a[0])));
+
+        let mut ini = 0;
+        let mut cu = 0;
+
+        for task in tasks {
+            let act = task[0];
+            let min = task[1];
+
+            if cu < min{
+                let need = min - cu;
+                ini += need;
+                cu += need;
+            }
+
+            cu -= act;
+        }
+
+        ini
+    }
+}
